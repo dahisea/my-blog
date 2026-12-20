@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Xiaomi on Dahi — 開源技術與雲端基礎設施</title><link>https://dahisea.github.io/tags/xiaomi/</link><description>Recent content in Xiaomi on Dahi — 開源技術與雲端基礎設施</description><generator>Hugo</generator><language>zh-TW</language><lastBuildDate>Fri, 19 May 2023 01:25:04 +0000</lastBuildDate><atom:link href="https://dahisea.github.io/tags/xiaomi/index.xml" rel="self" type="application/rss+xml"/><item><title>小米路由器 4A 千兆版（r4av2）刷入 OpenWrt 教程（Breed）</title><link>https://dahisea.github.io/posts/mi-r4av2-openwrt-flash/</link><pubDate>Fri, 19 May 2023 01:25:04 +0000</pubDate><guid>https://dahisea.github.io/posts/mi-r4av2-openwrt-flash/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;适用型号与风险提示&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;本文仅适用于&lt;strong&gt;小米路由器 4A 千兆版 r4av2 硬件版本（官方固件 2.30.x）&lt;/strong&gt;，与旧版 r4a / r3gv2 不通用，固件不可混刷。&lt;/li&gt;
+&lt;li&gt;文中涉及第三方解锁脚本、Breed 引导程序与第三方 OpenWrt 固件，均非小米官方提供。刷机可能导致设备变砖、无线校准数据丢失或保修失效，请先完整备份并确认自己能承担风险。&lt;/li&gt;
+&lt;li&gt;以下为 2023 年的个人操作记录，软件版本与下载链接可能已经变化。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="前言"&gt;前言&lt;/h2&gt;
+&lt;p&gt;我购入了小米路由器 4A 千兆版（r4av2）替换旧路由器，但在使用官方固件时遇到几个问题：&lt;/p&gt;</description></item></channel></rss>
