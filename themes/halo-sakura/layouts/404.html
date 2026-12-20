@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="not-found container">
+  <div class="not-found-card">
+    <p class="not-found-code">404</p>
+    <h1>花瓣飘到了页面之外</h1>
+    <p>这个地址没有对应的文章，或许它已经被移走了。</p>
+    <a class="button-primary" href="{{ site.Home.RelPermalink }}">{{ i18n "back_home" | default "回到首页" }}</a>
+  </div>
+</section>
+{{ end }}

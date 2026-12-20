@@ -1,0 +1,15 @@
+{{- $sections := site.Params.mainSections | default (slice "posts") -}}
+{{- $pages := where site.RegularPages "Section" "in" $sections -}}
+[
+{{- range $i, $p := $pages }}
+  {{- if $i }},{{ end }}
+  {{- dict
+    "title" ($p.Title | plainify)
+    "url" $p.RelPermalink
+    "summary" ($p.Summary | plainify | htmlUnescape | replaceRE `\s+` " " | truncate 140)
+    "tags" ($p.Params.tags | default slice)
+    "date" ($p.Date.Format "2006-01-02")
+    | jsonify
+  -}}
+{{- end }}
+]

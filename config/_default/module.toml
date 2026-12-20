@@ -1,0 +1,7 @@
+# The production theme is the local directory themes/halo-sakura. The former
+# Blowfish module import is archived in legacy/blowfish/ and is no longer loaded.
+# Keys here are already in the module namespace — do not prefix with `module.`.
+# Keep `max` out of hugoVersion so upgrades are not blocked before the theme runs.
+[hugoVersion]
+  extended = true
+  min = "0.161.1"

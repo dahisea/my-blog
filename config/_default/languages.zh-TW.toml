@@ -1,0 +1,22 @@
+locale = "zh-TW"
+label = "繁體中文"
+weight = 3
+title = "Dahi — 開源技術與雲端基礎設施"
+
+[params]
+  displayName = "繁體"
+  isoCode = "zh-TW"
+  rtl = false
+  dateFormat = "2006-01-02"
+  description = "專注 Linux、Cloudflare、OpenWrt、DNS 調校與開源基礎設施的技術部落格，由 Dahi 獨立維護。"
+  keywords = ["Linux", "Cloudflare", "OpenWrt", "DNS", "CDN", "WAF", "網路調校", "基礎設施", "技術部落格", "開源"]
+
+[params.author]
+  name = "Dahi"
+  image = "images/avatar.png"
+  headline = "Cloudflare 調校 · OpenWrt 客製 · DNS 加速 · Linux 基礎設施"
+  bio = "Cloudflare, DNS & Infrastructure Engineer"
+  links = [
+    { github = "https://github.com/dahisea" },
+    { telegram = "https://t.me/Unit_O" }
+  ]

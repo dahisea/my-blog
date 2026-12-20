@@ -1,0 +1,58 @@
+{{ define "main" }}
+{{- $hero := resources.Get "images/sakura-hero.svg" -}}
+{{- with site.Params.sakura.heroImage -}}
+  {{- with resources.Get . -}}{{- $hero = . -}}{{- end -}}
+{{- end -}}
+<section class="hero-wrap">
+  <div class="container">
+    <div class="hero"{{ with $hero }} style="--hero-image: url('{{ .RelPermalink }}')"{{ end }}>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-avatar">{{ partial "sakura/avatar.html" . }}</div>
+      <div class="hero-content">
+        <p class="hero-kicker">{{ site.Params.sakura.kicker | default "Welcome to my little corner" }}</p>
+        <h1 class="hero-title">{{ site.Params.sakura.greeting | default (printf "Hi, %s!" (site.Params.author.name | default "there")) }}</h1>
+        {{- with site.Params.sakura.quote | default site.Params.description }}
+        <blockquote class="hero-quote">
+          <span class="quote-glyph" aria-hidden="true">“</span>
+          <p>{{ . }}</p>
+          <span class="quote-glyph quote-glyph--end" aria-hidden="true">”</span>
+        </blockquote>
+        {{- end }}
+        <div class="hero-social">{{ partial "social-links.html" . }}</div>
+      </div>
+      <a class="hero-scroll" href="#recent" aria-label="{{ i18n `recent` | default `最近文章` }}">{{ partial "icon.html" "chevron-down" }}</a>
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0 72C150 112 280 38 470 46c210 8 310 54 520 38 210-16 320-58 450-28v54H0Z" fill="currentColor"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{- $sections := site.Params.mainSections | default (slice "posts") -}}
+{{- $posts := where site.RegularPages "Section" "in" $sections -}}
+<section class="home-posts" id="recent">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">{{ site.Params.sakura.recentKicker | default "Recent Stories" }}</p>
+        <h2>{{ i18n "recent" | default "最近文章" }}</h2>
+      </div>
+      {{- with $posts }}
+      <a class="more-link" href="{{ `posts` | relLangURL }}">{{ i18n "view_all" | default "查看全部" }} {{ partial "icon.html" "arrow-right" }}</a>
+      {{- end }}
+    </div>
+    {{- $paginator := .Paginate $posts }}
+    {{- $total := len $paginator.Pages }}
+    {{- if $posts }}
+    <div class="post-grid">
+      {{- range $i, $p := $paginator.Pages }}
+        {{- partial "post-card.html" (dict "page" $p "index" $i "total" $total) }}
+      {{- end }}
+    </div>
+    {{- partial "pagination.html" . }}
+    {{- else }}
+    <p class="empty-note">{{ i18n "empty" | default "这里暂时没有内容。" }}</p>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

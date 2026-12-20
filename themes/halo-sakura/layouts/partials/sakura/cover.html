@@ -1,0 +1,27 @@
+{{- $p := . -}}
+{{- $cover := "" -}}
+{{- $fromDefault := false -}}
+{{- if not ($p.Params.hideFeatureImage | default false) -}}
+  {{- $candidates := slice (($p.Params.featureimage | default $p.Params.cover) | default "") (site.Params.defaultFeaturedImage | default "") -}}
+  {{- range $i, $candidate := $candidates -}}
+    {{- if not $cover -}}
+      {{- $raw := strings.TrimSpace $candidate -}}
+      {{- if $raw -}}
+        {{- if or (strings.HasPrefix $raw "http://") (strings.HasPrefix $raw "https://") (strings.HasPrefix $raw "/") -}}
+          {{- $cover = $raw -}}
+        {{- else -}}
+          {{- with $p.Resources.GetMatch $raw -}}{{- $cover = .RelPermalink -}}{{- end -}}
+          {{- if not $cover -}}{{- with resources.Get $raw -}}{{- $cover = .RelPermalink -}}{{- end -}}{{- end -}}
+        {{- end -}}
+        {{- if and $cover (eq $i 1) -}}{{- $fromDefault = true -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $result := "" -}}
+{{- $retry := false -}}
+{{- if $cover -}}
+  {{- $retry = and $fromDefault (or (strings.HasPrefix $cover "http://") (strings.HasPrefix $cover "https://") (strings.HasPrefix $cover "//")) -}}
+  {{- $result = partial "functions/random-image-url.html" $cover -}}
+{{- end -}}
+{{- return (dict "url" $result "retry" $retry) -}}

@@ -1,0 +1,17 @@
+{{- $p := .page -}}
+{{- $external := ne ($p.Params.externalUrl | default "") "" -}}
+{{- if $external }}
+<article class="post-row post-row--friend">
+  <span class="post-row-date post-row-date--desc">{{ with $p.Params.tags }}{{ delimit . " · " }}{{ end }}</span>
+  <div class="post-row-body">
+    <a class="post-row-title" href="{{ $p.Params.externalUrl }}" target="_blank" rel="noopener">{{ $p.Title }} <span class="ext-mark" aria-hidden="true">↗</span></a>
+  </div>
+</article>
+{{- else }}
+<article class="post-row">
+  <time class="post-row-date" datetime="{{ $p.Date.Format `2006-01-02` }}">{{ partial "higan/date.html" $p.Date }}</time>
+  <div class="post-row-body">
+    <a class="post-row-title" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+  </div>
+</article>
+{{- end }}

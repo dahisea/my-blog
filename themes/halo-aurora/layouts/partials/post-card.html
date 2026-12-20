@@ -1,0 +1,42 @@
+{{- $p := .page -}}
+{{- $index := .index | default 0 -}}
+{{- $tone := add (mod $index 5) 1 -}}
+{{- $external := ne ($p.Params.externalUrl | default "") "" -}}
+{{- $href := $p.RelPermalink -}}
+{{- if $external -}}{{- $href = $p.Params.externalUrl -}}{{- end -}}
+{{- $cover := partial "aurora/cover.html" $p -}}
+{{- $tags := $p.Params.tags | default slice -}}
+<article class="post-card aurora-tone-{{ $tone }}{{ if $external }} post-card--friend{{ end }}">
+  <a class="post-card-link" href="{{ $href }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>
+    <div class="post-card-cover">
+      {{- if $cover.url }}
+      <img src="{{ $cover.url }}" alt="" loading="lazy" decoding="async" data-cover-image{{ if $cover.retry }} data-cover-retry="2"{{ end }}>
+      {{- end }}
+      <div class="aurora-cover" aria-hidden="true" data-cover-fallback{{ if $cover.url }} hidden{{ end }}>
+        <span class="cover-glow cover-glow--a"></span>
+        <span class="cover-glow cover-glow--b"></span>
+        <span class="cover-ring"></span>
+        <span class="cover-number">{{ printf "%02d" (add $index 1) }}</span>
+        <svg class="cover-spark" viewBox="0 0 64 64" width="38" height="38"><path d="M32 4c3.6 17.8 11.6 25.8 32 28-20.4 2.2-28.4 10.2-32 28-3.6-17.8-11.6-25.8-32-28C20.4 29.8 28.4 21.8 32 4Z" fill="currentColor"/></svg>
+      </div>
+      <span class="card-tag">
+        {{- if $external }}LINK{{ else if $tags }}{{ index $tags 0 }}{{ else }}NOTE{{ end -}}
+      </span>
+    </div>
+    <div class="post-card-body">
+      {{- if $external }}
+      <h3 class="post-card-title">{{ $p.Title }}</h3>
+      <p class="post-card-summary">{{ if $tags }}{{ delimit $tags " · " }}{{ else }}{{ $p.Summary | plainify | htmlUnescape | truncate 90 }}{{ end }}</p>
+      <span class="card-read-more">{{ i18n "external" | default "前往网站" }} {{ partial "icon.html" "arrow-right" }}</span>
+      {{- else }}
+      <h3 class="post-card-title">{{ $p.Title }}</h3>
+      <p class="post-card-summary">{{ $p.Summary | plainify | htmlUnescape | truncate 104 }}</p>
+      <div class="card-footer">
+        <span class="card-date">{{ $p.Date.Format "2006-01-02" }}</span>
+        <span class="card-meta">{{ $p.ReadingTime }} {{ i18n "minutes" | default "分钟" }}</span>
+        <span class="card-read-more" aria-hidden="true">{{ partial "icon.html" "arrow-right" }}</span>
+      </div>
+      {{- end }}
+    </div>
+  </a>
+</article>

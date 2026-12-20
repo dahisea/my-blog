@@ -1,0 +1,11 @@
+name = "Halo Higan · Hugo port"
+license = "MIT"
+licenselink = "https://github.com/guqing/halo-theme-higan/blob/main/LICENSE"
+description = "A quiet, monochrome Hugo port inspired by Halo Higan (彼岸): mono masthead, teal links, date-column writing list and a narrow serif reading column."
+homepage = "https://github.com/dahisea/dahisea.github.io"
+tags = ["blog", "responsive", "dark", "minimal", "typography", "chinese"]
+features = ["responsive", "dark mode", "client-side search", "table of contents", "copy code"]
+min_version = "0.161.1"
+
+[author]
+  name = "Dahi and contributors; upstream design by guqing, Pieter Robberechts and contributors"

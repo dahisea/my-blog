@@ -1,0 +1,31 @@
+{{ define "main" }}
+<div class="site-wrap home-shell">
+  {{- if .Content }}
+  <section class="home-intro prose">
+    {{ .Content }}
+  </section>
+  {{- else }}
+  <section class="home-intro prose"><p>{{ site.Params.description }}</p></section>
+  {{- end }}
+  <div class="home-social">
+    <span class="home-social-label">Find me on</span>
+    {{ partial "social-links.html" . }}
+  </div>
+  {{- $sections := site.Params.mainSections | default (slice "posts") -}}
+  {{- $posts := where site.RegularPages "Section" "in" $sections -}}
+  <section class="writing-section" aria-labelledby="writing-heading">
+    <h2 class="list-heading" id="writing-heading">{{ site.Params.higan.writingTitle | default "Writing" }}</h2>
+    {{- if $posts }}
+      {{- $paginator := .Paginate $posts }}
+      <div class="post-list">
+        {{- range $paginator.Pages }}
+          {{- partial "post-row.html" (dict "page" .) }}
+        {{- end }}
+      </div>
+      {{- partial "pagination.html" . }}
+    {{- else }}
+      <p class="empty-note">{{ i18n "empty" | default "这里暂时没有内容。" }}</p>
+    {{- end }}
+  </section>
+</div>
+{{ end }}

@@ -1,0 +1,39 @@
+{{- /*
+  Production widgets inside the Sakura footer: uptime, all-time views, visitor
+  details, 繁簡 switch and the existing sponsorship / ICP credits.
+
+  assets/js/foot.js and assets/js/umami.js fill the counters at runtime. Labels
+  are authored in Traditional Chinese and converted in place on /zh-sg/ pages by
+  assets/js/s2t.js; the language switch itself is marked [data-s2t-skip].
+*/ -}}
+{{- $u := site.Params.umamiStats | default dict -}}
+{{- $statsOn := and ($u.enable | default false) (ne ($u.shareId | default "") "") -}}
+<div class="footer-extra">
+  <p class="footer-stats">
+    <span><span class="footer-stat-label">序幕展開</span> <span id="htmer_time">—</span></span>
+    <span class="footer-stat-sep" aria-hidden="true">·</span>
+    <span><span class="footer-stat-label">累計瀏覽</span>
+      {{- if $statsOn }}
+      <span data-site-total class="footer-stat-value" data-state="">…</span>
+      {{- else }}
+      <span class="footer-stat-value">—</span>
+      {{- end }}
+    </span>
+  </p>
+  <div class="footer-visitor" id="api-data">—</div>
+  <div class="footer-langs" id="s2t-toggle" data-s2t-skip>
+    <button type="button" data-s2t="hant" data-s2t-skip aria-current="true">繁體</button>
+    <span class="footer-lang-sep" aria-hidden="true">|</span>
+    <button type="button" data-s2t="hans" data-s2t-skip aria-current="false">简体</button>
+  </div>
+  <p class="footer-sponsor">本站點及其附屬網路服務由
+    <a href="https://vps.town/" target="_blank" rel="noopener">VPS.Town</a>
+    提供贊助。
+  </p>
+  <p class="footer-meta">萌號
+    <a href="https://icp.gov.moe/?keyword=20252033" target="_blank" rel="noopener">20252033</a>
+    <a href="https://icp.gov.moe/?keyword=20252033" target="_blank" rel="noopener">查詢</a>
+    <span class="footer-stat-sep" aria-hidden="true">·</span>
+    原始碼位於 <a href="https://github.com/dahisea/dahisea.github.io" target="_blank" rel="noopener">GitHub</a>
+  </p>
+</div>

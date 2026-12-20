@@ -1,0 +1,16 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="footer-brand" href="{{ site.Home.RelPermalink }}">{{ site.Params.aurora.brand | default site.Title }}</a>
+    {{- with site.Params.aurora.footerText | default site.Params.description }}
+    <p class="footer-note">{{ . }}</p>
+    {{- end }}
+    <div class="footer-social">{{ partial "social-links.html" . }}</div>
+    {{- with site.Menus.footer }}
+    <nav class="footer-nav" aria-label="Footer">
+      {{- range . }}<a href="{{ .URL }}">{{ .Name }}</a>{{- end }}
+    </nav>
+    {{- end }}
+    <p class="footer-copy">© {{ now.Year }} {{ site.Params.author.name | default site.Title }} · Built with Hugo</p>
+    <p class="footer-theme">Inspired by <a href="https://github.com/Roozenlz/halo-theme-aurora" target="_blank" rel="noopener">Halo Aurora</a> · rebuilt for Hugo</p>
+  </div>
+</footer>

@@ -1,0 +1,52 @@
+{{- /*
+  Per-page head logic: front matter can mark an article as unavailable in some
+  countries via `notsafeForArea`. The country is resolved from Cloudflare's
+  trace endpoint and the article body / matching cards are hidden in place.
+*/ -}}
+<script>
+  (function () {
+    var notsafe = {{ with .Params.notsafeForArea }}{{ . | jsonify }}{{ else }}null{{ end }};
+    var country = window.__visitorCountry;
+
+    function blockFor(countryCode) {
+      if (!countryCode) return;
+
+      if (notsafe && notsafe.indexOf(countryCode) !== -1) {
+        var mains = document.querySelectorAll('main, article:first-of-type');
+        for (var i = 0; i < mains.length; i++) {
+          if (mains[i].querySelector('[data-notsafe]')) continue;
+          mains[i].innerHTML =
+            '<div class="p-8 text-center text-neutral-500"><p>⚠️ 内容在当地不可用</p></div>';
+        }
+      }
+
+      var cards = document.querySelectorAll('[data-notsafe]');
+      for (var j = 0; j < cards.length; j++) {
+        try {
+          if (JSON.parse(cards[j].getAttribute('data-notsafe')).indexOf(countryCode) !== -1) {
+            cards[j].style.display = 'none';
+          }
+        } catch (e) {
+          /* ignore malformed front matter */
+        }
+      }
+    }
+
+    if (country) {
+      blockFor(country);
+      return;
+    }
+
+    fetch('https://www.cloudflare.com/cdn-cgi/trace')
+      .then(function (r) {
+        return r.text();
+      })
+      .then(function (text) {
+        var match = text.match(/^loc=(.+)$/m);
+        country = match ? match[1].trim() : '';
+        window.__visitorCountry = country;
+        blockFor(country);
+      })
+      .catch(function () {});
+  })();
+</script>

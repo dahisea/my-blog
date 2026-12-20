@@ -1,0 +1,15 @@
+{{- range site.Params.author.links -}}
+  {{- range $name, $url := . -}}
+    {{- $icon := "link" -}}
+    {{- if in (slice "github" "telegram" "mail" "x" "twitter") (lower $name) -}}
+      {{- $icon = lower $name -}}
+    {{- end -}}
+    {{- if eq $icon "twitter" -}}{{- $icon = "x" -}}{{- end -}}
+    {{- $href := $url -}}
+    {{- if eq $icon "mail" -}}{{- if not (strings.HasPrefix $href "mailto:") -}}{{- $href = printf "mailto:%s" $href -}}{{- end -}}{{- end -}}
+    <a class="social-link" href="{{ $href }}" title="{{ $name }}" aria-label="{{ $name }}"{{ if not (strings.HasPrefix $href "mailto:") }} target="_blank" rel="me noopener noreferrer"{{ end }}>{{ partial "icon.html" $icon }}</a>
+  {{- end -}}
+{{- end -}}
+{{- with site.Home.OutputFormats.Get "rss" }}
+  <a class="social-link" href="{{ .RelPermalink }}" title="RSS" aria-label="RSS">{{ partial "icon.html" "rss" }}</a>
+{{- end -}}

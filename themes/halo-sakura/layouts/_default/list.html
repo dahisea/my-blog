@@ -1,0 +1,51 @@
+{{ define "main" }}
+<section class="page-head-wrap">
+  <div class="container">
+    <header class="page-head">
+      <p class="section-kicker">
+        {{- if eq .Kind "term" -}}{{ i18n "tags" | default "标签" }}
+        {{- else if eq .Kind "section" -}}{{ .Section | default "Collection" }}
+        {{- else -}}{{ .Kind | humanize }}{{- end -}}
+      </p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+      {{- if and .Content (ne .Kind "term") (ne .Kind "taxonomy") }}
+      <div class="page-intro prose">{{ .Content }}</div>
+      {{- end }}
+    </header>
+  </div>
+</section>
+
+<section class="list-wrap">
+  <div class="container">
+    {{- if eq .Kind "taxonomy" }}
+      {{- $terms := .Data.Terms.Alphabetical }}
+      {{- if $terms }}
+      <div class="term-cloud">
+        {{- range $terms }}
+        <a class="term-pill" href="{{ .Page.RelPermalink }}">
+          <span class="term-hash">#</span>{{ .Page.LinkTitle }}<span class="term-count">{{ .Count }}</span>
+        </a>
+        {{- end }}
+      </div>
+      {{- else }}
+      <p class="empty-note">{{ i18n "empty" | default "这里暂时没有内容。" }}</p>
+      {{- end }}
+    {{- else }}
+      {{- $items := .Pages }}
+      {{- if $items }}
+        {{- $paginator := .Paginate $items }}
+        {{- $total := len $paginator.Pages }}
+        <div class="post-grid">
+          {{- range $i, $p := $paginator.Pages }}
+            {{- partial "post-card.html" (dict "page" $p "index" $i "total" $total) }}
+          {{- end }}
+        </div>
+        {{- partial "pagination.html" . }}
+      {{- else }}
+        <p class="empty-note">{{ i18n "empty" | default "这里暂时没有内容。" }}</p>
+      {{- end }}
+    {{- end }}
+  </div>
+</section>
+{{ end }}

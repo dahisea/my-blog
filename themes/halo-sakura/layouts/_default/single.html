@@ -1,0 +1,72 @@
+{{ define "main" }}
+{{- $toc := .TableOfContents -}}
+{{- $hasToc := strings.Contains $toc "<li" -}}
+{{- $isPost := eq .Section "posts" -}}
+<article class="article-page">
+  <div class="container article-container">
+    <header class="article-header">
+      {{- if $isPost }}
+      <div class="article-tags">
+        {{- range .GetTerms "tags" }}
+        <a class="tag-pill" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
+        {{- end }}
+      </div>
+      {{- else }}
+      <p class="section-kicker">{{ .Section | default "Page" }}</p>
+      {{- end }}
+      <h1 class="article-title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="article-desc">{{ . }}</p>{{ end }}
+      {{- if or $isPost (not .Date.IsZero) }}
+      <div class="article-meta">
+        {{- if not .Date.IsZero }}
+        <span class="meta-item">{{ partial "icon.html" "calendar" }}<time datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date.Format "2006年01月02日" }}</time></span>
+        {{- end }}
+        {{- if ne .Params.showReadingTime false }}
+        <span class="meta-item">{{ partial "icon.html" "clock" }}{{ .ReadingTime }} {{ i18n "minutes" | default "分钟" }}</span>
+        {{- end }}
+        {{- partial "sakura/views.html" . -}}
+        {{- if and (not .Date.IsZero) (gt (.Lastmod.Sub .Date).Hours 24) (ne .Params.showDateUpdated false) }}
+        <span class="meta-item meta-updated">{{ i18n "updated_on" | default "更新于" }} {{ .Lastmod.Format "2006.01.02" }}</span>
+        {{- end }}
+      </div>
+      {{- end }}
+    </header>
+
+    {{- if $hasToc }}
+    <details class="toc-box" open>
+      <summary>{{ partial "icon.html" "tag" }}<span>{{ i18n "toc" | default "目录" }}</span><span class="toc-chevron" aria-hidden="true">⌄</span></summary>
+      <div class="toc-content">{{ $toc }}</div>
+    </details>
+    {{- end }}
+
+    <div class="article-body prose">
+      {{ .Content }}
+    </div>
+
+    <footer class="article-footer">
+      {{- if $isPost }}
+      {{- with .GetTerms "tags" }}
+      <div class="article-tags article-tags--bottom" aria-label="{{ i18n `tags` | default `标签` }}">
+        {{- range . }}<a class="tag-pill" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{- end }}
+      </div>
+      {{- end }}
+      {{- end }}
+      <nav class="post-nav" aria-label="Article navigation">
+        {{- with .PrevInSection }}
+        <a class="post-nav-item post-nav-item--prev" href="{{ .RelPermalink }}">
+          <span class="post-nav-label">{{ partial "icon.html" "arrow-left" }} {{ i18n "prev" | default "上一篇" }}</span>
+          <span class="post-nav-title">{{ .Title }}</span>
+        </a>
+        {{- else }}<span></span>{{- end }}
+        {{- with .NextInSection }}
+        <a class="post-nav-item post-nav-item--next" href="{{ .RelPermalink }}">
+          <span class="post-nav-label">{{ i18n "next" | default "下一篇" }} {{ partial "icon.html" "arrow-right" }}</span>
+          <span class="post-nav-title">{{ .Title }}</span>
+        </a>
+        {{- end }}
+      </nav>
+      {{ partial "comments.html" . }}
+    </footer>
+  </div>
+</article>
+{{ end }}

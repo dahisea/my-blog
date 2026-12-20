@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6f9fe3"/>
+      <stop offset=".38" stop-color="#a8a9ef"/>
+      <stop offset=".7" stop-color="#efb9da"/>
+      <stop offset="1" stop-color="#ffe0cc"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fffbe4" stop-opacity=".98"/>
+      <stop offset=".42" stop-color="#ffeacb" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#ffe0d0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffafc"/>
+      <stop offset=".55" stop-color="#ffd9e6"/>
+      <stop offset="1" stop-color="#f79dbb"/>
+    </linearGradient>
+    <linearGradient id="petalBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe5ee"/>
+      <stop offset="1" stop-color="#f28fb2"/>
+    </linearGradient>
+    <linearGradient id="hillA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8f8bd9" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#d7a5cf" stop-opacity=".3"/>
+    </linearGradient>
+    <linearGradient id="hillB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7e8bd7" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#c4a2df" stop-opacity=".24"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3f4" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#fff8f2" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".86"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <g id="blossom">
+      <g fill="url(#petalBack)">
+        <path d="M0 0C-12-9-12-27 0-35C12-27 12-9 0 0Z" transform="rotate(36)"/>
+        <path d="M0 0C-12-9-12-27 0-35C12-27 12-9 0 0Z" transform="rotate(108)"/>
+        <path d="M0 0C-12-9-12-27 0-35C12-27 12-9 0 0Z" transform="rotate(180)"/>
+        <path d="M0 0C-12-9-12-27 0-35C12-27 12-9 0 0Z" transform="rotate(252)"/>
+        <path d="M0 0C-12-9-12-27 0-35C12-27 12-9 0 0Z" transform="rotate(324)"/>
+      </g>
+      <g fill="url(#petal)">
+        <path d="M0 0C-11-10-11-26 0-34C11-26 11-10 0 0Z"/>
+        <path d="M0 0C-11-10-11-26 0-34C11-26 11-10 0 0Z" transform="rotate(72)"/>
+        <path d="M0 0C-11-10-11-26 0-34C11-26 11-10 0 0Z" transform="rotate(144)"/>
+        <path d="M0 0C-11-10-11-26 0-34C11-26 11-10 0 0Z" transform="rotate(216)"/>
+        <path d="M0 0C-11-10-11-26 0-34C11-26 11-10 0 0Z" transform="rotate(288)"/>
+      </g>
+      <circle r="5" fill="#ffd276"/>
+      <circle r="2.2" fill="#f5a94b"/>
+      <g stroke="#ffd276" stroke-width="1.2" stroke-linecap="round">
+        <path d="M0 0L0 -11M0 0L8 -6M0 0L8 5M0 0L-8 5M0 0L-8 -6"/>
+      </g>
+    </g>
+    <g id="bud">
+      <ellipse rx="11" ry="17" fill="#f59cba"/>
+      <ellipse cx="-2" cy="-2" rx="6" ry="11" fill="#ffd6e3"/>
+    </g>
+    <path id="drifting" d="M0 0C-5-4-7-11-2-17C5-13 6-6 0 0Z" fill="url(#petal)"/>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="1160" cy="250" r="310" fill="url(#sun)"/>
+  <circle cx="1160" cy="250" r="126" fill="#fff8e2" opacity=".72" filter="url(#glow)"/>
+
+  <!-- high clouds -->
+  <g fill="#ffffff" filter="url(#soft)">
+    <ellipse cx="280" cy="330" rx="230" ry="46" opacity=".25"/>
+    <ellipse cx="580" cy="405" rx="300" ry="54" opacity=".2"/>
+    <ellipse cx="1330" cy="420" rx="280" ry="60" opacity=".28"/>
+    <ellipse cx="970" cy="520" rx="360" ry="46" opacity=".2"/>
+  </g>
+
+  <!-- distant layered hills -->
+  <path d="M0 690C190 600 330 610 520 668C760 742 920 624 1130 620C1330 616 1460 690 1600 652V1000H0Z" fill="url(#hillA)"/>
+  <path d="M0 752C210 676 420 726 610 724C850 722 990 676 1220 716C1380 744 1500 720 1600 700V1000H0Z" fill="url(#hillB)"/>
+  <path d="M0 706C180 640 310 640 470 684C660 736 800 700 960 670" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width="2"/>
+  <rect y="620" width="1600" height="380" fill="url(#ground)"/>
+
+  <!-- main branch, left -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-40 90C150 136 290 118 460 176C590 220 676 280 828 258" stroke="#4b3552" stroke-width="13"/>
+    <path d="M110 118C200 180 258 228 332 262C386 287 430 309 486 304" stroke="#543a59" stroke-width="8"/>
+    <path d="M300 138C372 122 442 86 512 62" stroke="#543a59" stroke-width="7"/>
+    <path d="M430 168C510 208 548 238 612 226" stroke="#5d4261" stroke-width="5"/>
+    <path d="M610 226C650 206 698 194 748 200" stroke="#6b4d68" stroke-width="4"/>
+    <path d="M335 264C300 300 288 334 262 362" stroke="#6b4d68" stroke-width="4"/>
+    <path d="M450 180C430 230 402 250 378 284" stroke="#6b4d68" stroke-width="4"/>
+  </g>
+  <!-- leaves -->
+  <g fill="#b56d90" opacity=".8">
+    <ellipse cx="190" cy="148" rx="16" ry="6" transform="rotate(28 190 148)"/>
+    <ellipse cx="512" cy="98" rx="16" ry="6" transform="rotate(-24 512 98)"/>
+    <ellipse cx="728" cy="214" rx="14" ry="5" transform="rotate(14 728 214)"/>
+    <ellipse cx="278" cy="270" rx="15" ry="5" transform="rotate(-52 278 270)"/>
+  </g>
+  <!-- blossoms on left branch -->
+  <use href="#blossom" transform="translate(80 105) scale(1.15) rotate(15)"/>
+  <use href="#blossom" transform="translate(185 132) scale(.92) rotate(48)"/>
+  <use href="#blossom" transform="translate(330 150) scale(1.35) rotate(-8)"/>
+  <use href="#blossom" transform="translate(410 122) scale(.8) rotate(30)"/>
+  <use href="#blossom" transform="translate(478 180) scale(1.08) rotate(22)"/>
+  <use href="#blossom" transform="translate(520 64) scale(.86) rotate(-16)"/>
+  <use href="#blossom" transform="translate(612 226) scale(1.2) rotate(10)"/>
+  <use href="#blossom" transform="translate(692 196) scale(.72) rotate(36)"/>
+  <use href="#blossom" transform="translate(748 200) scale(1.02) rotate(0)"/>
+  <use href="#blossom" transform="translate(380 276) scale(.92) rotate(-28)"/>
+  <use href="#blossom" transform="translate(438 300) scale(.68) rotate(12)"/>
+  <use href="#blossom" transform="translate(266 358) scale(.78) rotate(32)"/>
+  <use href="#blossom" transform="translate(332 262) scale(1.02) rotate(6)"/>
+  <use href="#bud" transform="translate(145 92) rotate(-24)"/>
+  <use href="#bud" transform="translate(555 192) rotate(26)"/>
+  <use href="#bud" transform="translate(690 260) rotate(60) scale(.8)"/>
+  <use href="#blossom" transform="translate(835 256) scale(.55) rotate(42)" opacity=".85"/>
+
+  <!-- branch, upper right -->
+  <g fill="none" stroke="#4b3552" stroke-linecap="round">
+    <path d="M1650 110C1520 130 1460 176 1378 218C1316 250 1256 246 1196 250" stroke-width="10"/>
+    <path d="M1460 170C1420 138 1380 112 1330 86" stroke-width="6" stroke="#5a3e5d"/>
+    <path d="M1380 218C1360 262 1332 292 1300 318" stroke="#5a3e5d" stroke-width="4"/>
+  </g>
+  <use href="#blossom" transform="translate(1568 118) scale(1.05) rotate(20)"/>
+  <use href="#blossom" transform="translate(1448 178) scale(1.28) rotate(-12)"/>
+  <use href="#blossom" transform="translate(1344 94) scale(.88) rotate(40)"/>
+  <use href="#blossom" transform="translate(1392 220) scale(.9) rotate(18)"/>
+  <use href="#blossom" transform="translate(1300 318) scale(.72) rotate(-26)"/>
+  <use href="#blossom" transform="translate(1226 250) scale(.64) rotate(32)"/>
+  <use href="#bud" transform="translate(1500 150) rotate(40) scale(.85)"/>
+
+  <!-- drifting petals -->
+  <use href="#drifting" transform="translate(690 360) rotate(35) scale(1.1)" opacity=".75"/>
+  <use href="#drifting" transform="translate(980 230) rotate(110) scale(.85)" opacity=".7"/>
+  <use href="#drifting" transform="translate(1080 500) rotate(70) scale(1.15)" opacity=".65"/>
+  <use href="#drifting" transform="translate(1360 580) rotate(160) scale(.9)" opacity=".7"/>
+  <use href="#drifting" transform="translate(520 470) rotate(210) scale(.8)" opacity=".6"/>
+  <use href="#drifting" transform="translate(840 120) rotate(50) scale(.72)" opacity=".6"/>
+  <use href="#drifting" transform="translate(1170 650) rotate(30) scale(1)" opacity=".5"/>
+  <use href="#drifting" transform="translate(360 400) rotate(100) scale(.7)" opacity=".55"/>
+
+  <!-- soft foreground haze for readable type -->
+  <ellipse cx="800" cy="520" rx="760" ry="260" fill="#3a2b63" opacity=".10" filter="url(#soft)"/>
+</svg>

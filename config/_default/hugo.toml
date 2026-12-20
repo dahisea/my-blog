@@ -1,0 +1,62 @@
+# -- Site Configuration --
+# Production theme: the local Halo Sakura port in themes/halo-sakura.
+# Site-specific analytics / footer / language integrations live in layouts/.
+
+theme = "halo-sakura"
+
+baseURL = "https://dahisea.github.io/"
+defaultContentLanguage = "zh-TW"
+defaultContentLanguageInSubdir = false
+
+summaryLength = 30
+hasCJKLanguage = true
+
+buildDrafts = false
+buildFuture = false
+enableRobotsTXT = true
+enableEmoji = true
+
+[pagination]
+  pagerSize = 10
+
+[imaging]
+  anchor = "Center"
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  author = "authors"
+  series = "series"
+
+[sitemap]
+  changefreq = "always"
+  filename = "sitemap.xml"
+  priority = 0.5
+
+# JSON is required by the theme's client-side search index.
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[related]
+  threshold = 0
+  toLower = false
+
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+
+  [[related.indices]]
+    name = "categories"
+    weight = 100
+
+  [[related.indices]]
+    name = "series"
+    weight = 50
+
+  [[related.indices]]
+    name = "authors"
+    weight = 20
+
+  [[related.indices]]
+    name = "date"
+    weight = 10

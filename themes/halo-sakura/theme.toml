@@ -1,0 +1,11 @@
+name = "Halo Sakura · Hugo port"
+license = "MIT"
+licenselink = "https://github.com/LIlGG/halo-theme-sakura/blob/main/LICENSE"
+description = "An airy, paper-toned Hugo port inspired by the Halo Sakura theme: a large illustrated hero, soft cards and warm typography."
+homepage = "https://github.com/dahisea/dahisea.github.io"
+tags = ["blog", "responsive", "dark", "anime", "sakura", "chinese"]
+features = ["responsive", "dark mode", "client-side search", "table of contents", "copy code"]
+min_version = "0.161.1"
+
+[author]
+  name = "Dahi and contributors; upstream design by LIlGG / Sakura contributors"

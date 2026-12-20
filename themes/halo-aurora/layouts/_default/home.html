@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- $sections := site.Params.mainSections | default (slice "posts") -}}
+{{- $posts := where site.RegularPages "Section" "in" $sections -}}
+<h1 class="sr-only">{{ site.Title }}</h1>
+<div class="container home-shell">
+  {{- $paginator := .Paginate $posts }}
+  {{- $pages := $paginator.Pages }}
+  {{- if $pages }}
+    {{- $isFirstPage := eq $paginator.PageNumber 1 }}
+    {{- if $isFirstPage }}
+      {{- partial "featured-card.html" (index $pages 0) }}
+    {{- end }}
+    {{- $grid := $pages }}
+    {{- if $isFirstPage }}{{- $grid = after 1 $pages }}{{- end }}
+    {{- if $grid }}
+    <div class="post-grid">
+      {{- range $i, $p := $grid }}
+        {{- partial "post-card.html" (dict "page" $p "index" $i) }}
+      {{- end }}
+    </div>
+    {{- end }}
+    {{- partial "pagination.html" . }}
+  {{- else }}
+    <div class="empty-panel">
+      <p class="empty-eyebrow">Aurora</p>
+      <p>{{ i18n "empty" | default "这里暂时没有内容。" }}</p>
+    </div>
+  {{- end }}
+</div>
+{{ end }}

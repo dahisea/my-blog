@@ -1,0 +1,25 @@
+<footer class="site-footer">
+  <div class="footer-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0 64C220 108 390 12 640 44c250 32 410 66 800 4v62H0Z" fill="currentColor"/></svg>
+  </div>
+  <div class="container footer-inner">
+    <a class="footer-brand" href="{{ site.Home.RelPermalink }}">
+      {{ partial "sakura/blossom.html" . }}
+      <span>{{ site.Params.sakura.brand | default site.Title }}</span>
+    </a>
+    {{- with site.Params.sakura.footerText | default site.Params.description }}
+    <p class="footer-note">{{ . }}</p>
+    {{- end }}
+    <div class="footer-social">{{ partial "social-links.html" . }}</div>
+    {{- with site.Menus.footer }}
+    <nav class="footer-nav" aria-label="Footer">
+      {{- range . }}<a href="{{ .URL }}">{{ .Name }}</a>{{- end }}
+    </nav>
+    {{- end }}
+    {{- if templates.Exists "partials/site/footer-extra.html" }}
+    {{- partialCached "site/footer-extra.html" site site.Language.Lang }}
+    {{- end }}
+    <p class="footer-copy">© {{ now.Year }} {{ site.Params.author.name | default site.Title }} · All rights reserved.</p>
+    <p class="footer-theme">Inspired by <a href="https://github.com/LIlGG/halo-theme-sakura" target="_blank" rel="noopener">Halo Sakura</a> · rebuilt for Hugo</p>
+  </div>
+</footer>

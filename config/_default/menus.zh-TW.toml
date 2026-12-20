@@ -1,0 +1,44 @@
+# 主選單（繁體 / 台灣用語）
+# 可用欄位：name、pageRef、page、url、title、pre、weight
+# 數字越小越靠前。
+
+[[main]]
+  name = "文章"
+  pageRef = "posts"
+  weight = 40
+
+[[main]]
+  name = "友站"
+  pageRef = "tomodachi"
+  weight = 200
+
+[[main]]
+  name = "準則"
+  pageRef = "about"
+  weight = 300
+
+[[main]]
+  identifier = "github"
+  name = "GitHub"
+  pre = "github"
+  url = "https://github.com/dahisea"
+  weight = 400
+
+[[main]]
+  identifier = "telegram"
+  name = "Telegram"
+  pre = "telegram"
+  url = "https://t.me/Unit_O"
+  weight = 450
+
+# 頁尾選單，顯示在版權列之前。
+
+[[footer]]
+  name = "標籤"
+  pageRef = "tags"
+  weight = 10
+
+[[footer]]
+  name = "DNS"
+  pageRef = "dns"
+  weight = 20

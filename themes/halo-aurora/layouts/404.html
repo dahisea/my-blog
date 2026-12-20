@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="container not-found-shell">
+  <div class="panel not-found-panel">
+    <p class="not-found-code">404</p>
+    <h1>这道极光里没有你要找的页面</h1>
+    <p>链接可能已经改变，或者文章暂时还没有发布。</p>
+    <a class="gradient-button" href="{{ site.Home.RelPermalink }}">{{ i18n "back_home" | default "回到首页" }}</a>
+  </div>
+</div>
+{{ end }}

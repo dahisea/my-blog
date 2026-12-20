@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default site.Language.Lang | default `zh-TW` }}" data-theme="light">
+<head>
+  {{ partial "head.html" . }}
+  {{- if templates.Exists "partials/site/head.html" }}
+  {{- partial "site/head.html" . }}
+  {{- end }}
+</head>
+<body class="{{ if .IsPage }}is-page page-{{ .Section | default `page` }}{{ else }}is-list{{ end }}">
+  {{- if templates.Exists "partials/site/body-start.html" }}
+  {{- partial "site/body-start.html" . }}
+  {{- end }}
+  <a class="skip-link" href="#main-content">{{ i18n "skip" | default "跳到主要内容" }}</a>
+  {{ partial "header.html" . }}
+  <main id="main-content">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{ partial "search.html" . }}
+  {{ $js := resources.Get "js/main.js" | js.Build (dict "minify" true) | fingerprint "sha256" }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

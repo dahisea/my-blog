@@ -1,0 +1,27 @@
+<header class="site-header" id="site-header">
+  <div class="site-wrap">
+    <div class="brand-row">
+      <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }}">
+        <span class="brand-avatar">{{ partial "higan/avatar.html" . }}</span>
+        <span class="brand-name">{{ site.Params.higan.brand | default site.Title }}</span>
+      </a>
+      <div class="header-controls">
+        <button class="text-icon-button" type="button" data-search-open aria-label="{{ i18n `search_open` | default `搜索` }}" title="{{ i18n `search` | default `搜索` }}">
+          {{ partial "icon.html" "search" }}
+        </button>
+        <button class="text-icon-button theme-switch" type="button" data-theme-toggle aria-label="{{ i18n `theme_toggle` | default `切换主题` }}" title="{{ i18n `theme_toggle` | default `切换主题` }}">
+          <span class="theme-icon theme-icon--sun">{{ partial "icon.html" "sun" }}</span>
+          <span class="theme-icon theme-icon--moon">{{ partial "icon.html" "moon" }}</span>
+        </button>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="{{ i18n `menu` | default `菜单` }}">
+      {{- range site.Menus.main }}
+        {{- $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) -}}
+        {{- $external := or (strings.HasPrefix .URL "http://") (strings.HasPrefix .URL "https://") -}}
+        <a class="nav-link{{ if $active }} is-active{{ end }}" href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+      <button class="nav-link nav-search" type="button" data-search-open>{{ i18n "search" | default "搜索" }}</button>
+    </nav>
+  </div>
+</header>

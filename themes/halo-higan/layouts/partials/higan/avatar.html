@@ -1,0 +1,15 @@
+{{- $image := site.Params.author.image | default "images/avatar.png" -}}
+{{- $url := "" -}}
+{{- if or (strings.HasPrefix $image "http://") (strings.HasPrefix $image "https://") -}}
+  {{- $url = $image -}}
+{{- else -}}
+  {{- with resources.Get $image -}}
+    {{- $url = .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $url -}}
+  {{- with resources.Get "images/higan-mark.svg" -}}
+    {{- $url = .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+<img class="avatar-img" src="{{ $url }}" alt="{{ site.Params.author.name | default site.Title }}" width="160" height="160" decoding="async">

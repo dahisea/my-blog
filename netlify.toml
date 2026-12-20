@@ -1,0 +1,8 @@
+[build]
+publish = "public"
+command = "bash scripts/prebuild.sh && hugo --gc --minify --cleanDestinationDir"
+
+[build.environment]
+HUGO_VERSION = "0.161.1"
+HUGO_ENV = "production"
+HUGO_ENABLEGITINFO = "true"

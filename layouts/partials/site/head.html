@@ -1,0 +1,11 @@
+{{- /*
+  Production head additions for the Halo Sakura port.
+
+  Called from themes/halo-sakura/layouts/_default/baseof.html only when this
+  partial exists, so standalone theme previews stay free of site-specific code.
+*/ -}}
+{{- partialCached "site/head-site.html" site site.Language.Lang -}}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale | default .Language.Lang }}" href="{{ .Permalink }}">
+{{- end }}
+{{- partial "site/head-page.html" . -}}

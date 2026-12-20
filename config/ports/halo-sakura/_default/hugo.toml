@@ -1,0 +1,114 @@
+# Standalone preview configuration for themes/halo-sakura.
+# Production also uses halo-sakura through config/_default; this isolated config
+# deliberately omits the site integrations in layouts/partials/site/.
+#   hugo --configDir config/ports/halo-sakura --destination .theme-preview/halo-sakura
+theme = "halo-sakura"
+baseURL = "https://dahisea.github.io/"
+locale = "zh-tw"
+defaultContentLanguage = "zh-tw"
+defaultContentLanguageInSubdir = false
+title = "Dahi — 開源技術與雲端基礎設施"
+summaryLength = 55
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = true
+ignoreLogs = ["warning-goldmark-raw-html"]
+
+# Hugo still mounts the project's layouts/ and static/ directories even when
+# module.mounts is set. Point both at empty directories so production site hooks
+# and static files in the repository root cannot leak into this isolated preview.
+layoutDir = "config/ports/_isolated/layouts"
+staticDir = "config/ports/_isolated/empty-static"
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  author = "authors"
+  series = "series"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup.goldmark.renderer]
+  # Keep raw HTML from legacy pages inert inside the standalone preview.
+  unsafe = false
+
+[markup.highlight]
+  noClasses = false
+  lineNos = false
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 4
+
+# Mount only what a blog visitor needs. In particular, the production site hooks
+# in layouts/ are NOT mounted here, so the port is fully self-contained.
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+    # Generated zh-SG mirrors belong to the production build only.
+    files = ["! **/*.zh-SG.md", "! _index.zh-SG.md"]
+  [[module.mounts]]
+    source = "assets/images"
+    target = "assets/images"
+
+[params]
+  description = "專注 Linux、Cloudflare、OpenWrt、DNS 調校與開源基礎設施的技術部落格，由 Dahi 獨立維護。"
+  tagline = "開源技術與雲端基礎設施"
+  mainSections = ["posts"]
+  # Blowfish-compatible random cover API. Explicit featureimage/cover wins;
+  # remove this line to fall back to the theme's generated cover art.
+  defaultFeaturedImage = "https://www.loliapi.com/acg/pc/"
+
+[params.author]
+  name = "Dahi"
+  image = "images/avatar.png"
+  headline = "Cloudflare 調校 · OpenWrt 客製 · DNS 加速 · Linux 基礎設施"
+  bio = "Cloudflare, DNS & Infrastructure Engineer"
+
+  [[params.author.links]]
+    github = "https://github.com/dahisea"
+  [[params.author.links]]
+    telegram = "https://t.me/Unit_O"
+
+[params.sakura]
+  brand = "Dahi"
+  kicker = "Welcome to my little corner"
+  greeting = "Hi, Dahi!"
+  quote = "長期投入 Cloudflare CDN 與 WAF 安全調校、OpenWrt 固件客製、DNS 解析調校及 Linux 基礎設施維運。"
+  recentKicker = "Recent Stories"
+  footerText = "把折騰過的系統、踩過的坑與偶爾的遊戲隨想，留在這片小小的花園裡。"
+
+[[menus.main]]
+  name = "文章"
+  pageRef = "posts"
+  weight = 10
+
+[[menus.main]]
+  name = "友站"
+  pageRef = "tomodachi"
+  weight = 20
+
+[[menus.main]]
+  name = "準則"
+  pageRef = "about"
+  weight = 30
+
+[[menus.footer]]
+  name = "標籤"
+  pageRef = "tags"
+  weight = 10
+
+[[menus.footer]]
+  name = "DNS"
+  pageRef = "dns"
+  weight = 20
+
+[[menus.footer]]
+  name = "贊助"
+  pageRef = "donate"
+  weight = 30

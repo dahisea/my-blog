@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default site.Language.Lang | default `zh-TW` }}" data-theme="light">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="{{ if .IsPage }}is-page{{ else }}is-list{{ end }}">
+  <a class="skip-link" href="#main-content">{{ i18n "skip" | default "跳到主要内容" }}</a>
+  {{ partial "header.html" . }}
+  <main id="main-content" class="site-main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{ partial "search.html" . }}
+  <button class="back-to-top" type="button" data-back-to-top aria-label="{{ i18n `back_to_top` | default `回到顶部` }}">
+    {{ partial "icon.html" "arrow-up" }}
+  </button>
+  {{ $js := resources.Get "js/main.js" | js.Build (dict "minify" true) | fingerprint "sha256" }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

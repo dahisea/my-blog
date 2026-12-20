@@ -1,0 +1,19 @@
+{{- /*
+  Optional page-view placeholder for the site's Umami client (assets/js/umami.js).
+
+  The theme itself makes no network requests. When [umamiStats] is enabled the
+  views are requested client-side and every translation path is summed; without
+  that configuration this partial renders nothing.
+*/ -}}
+{{- $u := site.Params.umamiStats | default dict -}}
+{{- $statsOn := and ($u.enable | default false) (ne ($u.shareId | default "") "") -}}
+{{- if $statsOn -}}
+  {{- $paths := slice -}}
+  {{- range .AllTranslations -}}
+    {{- $paths = $paths | append .RelPermalink -}}
+  {{- end -}}
+  {{- if not $paths -}}
+    {{- $paths = slice .RelPermalink -}}
+  {{- end -}}
+  <span class="meta-item meta-views" title="views">{{ partial "icon.html" "eye" }}<span class="view-count" data-views="{{ $paths | jsonify }}" data-state="">…</span></span>
+{{- end -}}

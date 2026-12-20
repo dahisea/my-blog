@@ -1,0 +1,8 @@
+{{- $date := . -}}
+{{- $lang := site.Language.Lang | lower -}}
+{{- if hasPrefix $lang "en" -}}
+  {{- $date.Format "Jan 02 2006" -}}
+{{- else -}}
+  {{- $months := slice "一月" "二月" "三月" "四月" "五月" "六月" "七月" "八月" "九月" "十月" "十一月" "十二月" -}}
+  {{- printf "%s %02d %d" (index $months (sub (int $date.Month) 1)) $date.Day $date.Year -}}
+{{- end -}}

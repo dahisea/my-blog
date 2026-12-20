@@ -1,0 +1,11 @@
+name = "Halo Aurora · Hugo port"
+license = "MIT"
+licenselink = "https://github.com/Roozenlz/halo-theme-aurora/blob/main/LICENSE"
+description = "A vivid, glassy Hugo port inspired by Halo Aurora: an aurora-gradient masthead, overlapping feature card, masonry-like card grid and a reading sidebar."
+homepage = "https://github.com/dahisea/dahisea.github.io"
+tags = ["blog", "responsive", "dark", "gradient", "glassmorphism", "chinese"]
+features = ["responsive", "dark mode", "client-side search", "table of contents", "copy code"]
+min_version = "0.161.1"
+
+[author]
+  name = "Dahi and contributors; upstream design by Roozenlz, Benny Guo and Aurora contributors"

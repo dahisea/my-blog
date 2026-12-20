@@ -1,0 +1,46 @@
+{{- $p := .page -}}
+{{- $index := .index -}}
+{{- $total := .total | default 0 -}}
+{{- $tone := add (mod $index 5) 1 -}}
+{{- $external := ne ($p.Params.externalUrl | default "") "" -}}
+{{- $href := $p.RelPermalink -}}
+{{- if $external -}}{{- $href = $p.Params.externalUrl -}}{{- end -}}
+{{- $wide := or (eq $index 0) (and (gt $total 0) (eq $index (sub $total 1)) (eq (mod $total 2) 0)) -}}
+{{- $cover := partial "sakura/cover.html" $p -}}
+<article class="post-card tone-{{ $tone }}{{ if and $wide (eq $index 0) }} post-card--featured{{ else if $wide }} post-card--wide post-card--reverse{{ end }}{{ if $external }} post-card--friend{{ end }}">
+  <a class="post-card-link" href="{{ $href }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>
+    <div class="post-card-cover">
+      {{- if $cover.url }}
+      <img src="{{ $cover.url }}" alt="" loading="lazy" decoding="async" data-cover-image{{ if $cover.retry }} data-cover-retry="2"{{ end }}>
+      {{- end }}
+      <div class="cover-art" aria-hidden="true" data-cover-fallback{{ if $cover.url }} hidden{{ end }}>
+        <span class="cover-orbit cover-orbit--one"></span>
+        <span class="cover-orbit cover-orbit--two"></span>
+        <span class="cover-number">{{ printf "%02d" (add $index 1) }}</span>
+        <span class="cover-blossom">{{ partial "sakura/blossom.html" . }}</span>
+      </div>
+      {{- if $external }}
+      <span class="card-chip">LINK</span>
+      {{- else -}}
+        {{- with $p.Params.tags }}{{ if gt (len .) 0 }}<span class="card-chip">{{ index . 0 }}</span>{{ end }}{{ end -}}
+      {{- end }}
+    </div>
+    <div class="post-card-body">
+      {{- if $external }}
+      <h3 class="post-card-title">{{ $p.Title }}</h3>
+      <p class="post-card-summary">{{ with $p.Params.tags }}{{ delimit . " · " }}{{ else }}{{ $p.Summary | plainify | htmlUnescape | truncate 90 }}{{ end }}</p>
+      <span class="read-more">{{ i18n "external" | default "前往网站" }} {{ partial "icon.html" "arrow-right" }}</span>
+      {{- else }}
+      <div class="post-meta">
+        <time datetime="{{ $p.Date.Format `2006-01-02` }}">{{ $p.Date.Format "2006.01.02" }}</time>
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span>{{ $p.ReadingTime }} {{ i18n "minutes" | default "分钟" }}</span>
+        {{- partial "sakura/views.html" $p -}}
+      </div>
+      <h3 class="post-card-title">{{ $p.Title }}</h3>
+      <p class="post-card-summary">{{ $p.Summary | plainify | htmlUnescape | truncate 112 }}</p>
+      <span class="read-more">{{ i18n "read_more" | default "阅读全文" }} {{ partial "icon.html" "arrow-right" }}</span>
+      {{- end }}
+    </div>
+  </a>
+</article>

@@ -1,0 +1,15 @@
+{{- $url := . -}}
+{{- $out := "" -}}
+{{- if $url -}}
+  {{- $cacheBuster := delimit (shuffle (split "abcdefghijklmnopqrstuvwxyz0123456789" "")) "" | truncate 10 "" -}}
+  {{- $base := $url -}}
+  {{- $fragment := "" -}}
+  {{- if strings.Contains $base "#" -}}
+    {{- $parts := split $base "#" -}}
+    {{- $base = index $parts 0 -}}
+    {{- $fragment = printf "#%s" (delimit (after 1 $parts) "#") -}}
+  {{- end -}}
+  {{- $separator := cond (strings.Contains $base "?") "&" "?" -}}
+  {{- $out = printf "%s%st=%s%s" $base $separator $cacheBuster $fragment -}}
+{{- end -}}
+{{- return $out -}}

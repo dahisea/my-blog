@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <g fill="currentColor">
+    <path d="M16 16C10 11 10 5 16 2c6 3 6 9 0 14Z"/>
+    <path d="M16 16C10 11 10 5 16 2c6 3 6 9 0 14Z" transform="rotate(72 16 16)"/>
+    <path d="M16 16C10 11 10 5 16 2c6 3 6 9 0 14Z" transform="rotate(144 16 16)"/>
+    <path d="M16 16C10 11 10 5 16 2c6 3 6 9 0 14Z" transform="rotate(216 16 16)"/>
+    <path d="M16 16C10 11 10 5 16 2c6 3 6 9 0 14Z" transform="rotate(288 16 16)"/>
+  </g>
+  <circle cx="16" cy="16" r="2.6" fill="#ffd36e"/>
+</svg>
